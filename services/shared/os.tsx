@@ -78,7 +78,8 @@ export function Silk() {
   const canvas = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const el = canvas.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Phones keep the still background, which saves their battery.
+    if (!el || !window.matchMedia('(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return
     let gl: WebGLRenderingContext | null = null
     let frame = 0
     let seen = false
@@ -145,10 +146,15 @@ export function Silk() {
         document.removeEventListener('visibilitychange', wake)
       }
     }
-    // The words of the page come first.
-    const timer = window.setTimeout(begin, 600)
+    // The words of the page come first. The movement starts with the visitor's own first movement.
+    const first = new AbortController()
+    const start = () => {
+      first.abort()
+      begin()
+    }
+    for (const type of ['pointermove', 'scroll', 'keydown']) window.addEventListener(type, start, { passive: true, signal: first.signal })
     return () => {
-      window.clearTimeout(timer)
+      first.abort()
       cancelAnimationFrame(frame)
       clean()
     }
@@ -238,7 +244,7 @@ export function Calculator({ slug }: { slug: string }) {
         {fields.map((f) => (
           <label key={f.key} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-lg">
             {f.label}
-            <b className={`${css.display} text-xl text-[#0b7a75] tabular-nums`}>{values[f.key]}{f.unit && ` ${f.unit}`}</b>
+            <b className={`${css.display} text-xl text-[#0b6560] tabular-nums`}>{values[f.key]}{f.unit && ` ${f.unit}`}</b>
             <input type="range" min={f.min} max={f.max} step={f.max > 80 ? 5 : 1} value={values[f.key]} onChange={(e) => setValues({ ...values, [f.key]: Number(e.target.value) })} className="col-span-2 h-8 w-full cursor-pointer accent-[#0b7a75]" />
           </label>
         ))}

@@ -108,18 +108,23 @@ export function filmTranscript(film: Film): string[] {
         return `${serviceOf(scene.slug).name}. ${flowOf(scene.slug).story}`
       case 'step': {
         const step = flowOf(scene.slug).steps[scene.step]
-        return `${step.title}. ${step.text} ${step.other.who}: ${step.other.does.toLowerCase()}.`
+        return `${step.title}. ${step.text} ${step.other.who}: ${lower(step.other.does)}.`
       }
       case 'edges': {
         const service = serviceOf(scene.slug)
-        return `What makes the difference in ${service.name}: ${service.extra.edges.map(([title]) => title.toLowerCase()).join('; ')}.`
+        return `What makes the difference in ${service.name}: ${service.extra.edges.map(([title]) => lower(title)).join('; ')}.`
       }
       case 'promise':
-        return `Principles guiding the build: ${promises.map(([title]) => title.toLowerCase()).join('; ')}.`
+        return `Principles guiding the build: ${promises.map(([title]) => lower(title)).join('; ')}.`
       case 'pledges':
-        return `Principles for our services: ${pledges.map(({ title }) => title.toLowerCase()).join('; ')}.`
+        return `Principles for our services: ${pledges.map(({ title }) => lower(title)).join('; ')}.`
       case 'end':
         return 'Join early access free at carezens.com.'
     }
   })
+}
+
+/** Starts with a small letter, but keeps names such as WhatsApp and SMS. */
+function lower(text: string) {
+  return text.replace(/^[A-Z](?=[a-z]*\b)/, (letter) => letter.toLowerCase())
 }

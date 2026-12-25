@@ -18,12 +18,16 @@ import { VideoShowcase, type ShowItem } from '@/services/shared/showcase'
 import { osUrl, www } from '@/lib/site'
 import type { Faq } from '@/lib/faq'
 import { tour } from '@/lib/film'
-import { filmJsonLd, pageJsonLd, pageMetadata } from '@/lib/seo'
+import { filmJsonLd, pageJsonLd, pageMetadata, siteJsonLd } from '@/lib/seo'
 
-const pageTitle = 'Carezens service workflows'
+const pageTitle = 'Carezens services: see how each one works'
 const pageDescription = 'Clickable workflows of seven services: video and clinic visits, home visits, ambulances, blood, medicines and Carezens OS. Sample data, no sign-up.'
 
-export const metadata: Metadata = pageMetadata({ title: pageTitle, description: pageDescription, path: '/' })
+export const metadata: Metadata = {
+  ...pageMetadata({ title: pageTitle, description: pageDescription, path: '/', socialTitle: pageTitle }),
+  // The brand is already in this title.
+  title: { absolute: pageTitle },
+}
 
 const short: Record<string, string> = { 'video-consultation': 'Video visit', 'clinic-visit': 'Clinic visit', 'doctor-home-visit': 'Home visit', 'ambulance-booking': 'Ambulance', blood: 'Blood', medicines: 'Medicines' }
 const items: ShowItem[] = workflowPages.map((page) => ({
@@ -74,7 +78,7 @@ const faqs: Faq[] = [
 export default function TryIndexPage() {
   return (
     <>
-      <JsonLd data={[...pageJsonLd({ type: 'CollectionPage', name: pageTitle, description: pageDescription, path: '/', crumb: 'Workflows' }), filmJsonLd(tour), faqJsonLd(faqs)]} />
+      <JsonLd data={[...siteJsonLd, ...pageJsonLd({ type: 'CollectionPage', name: pageTitle, description: pageDescription, path: '/', crumb: 'Workflows' }), filmJsonLd(tour), faqJsonLd(faqs)]} />
       <Bar badge="Workflows" links={links} />
 
       <section className={`${css.silk} overflow-hidden pb-16 md:pb-24`} aria-labelledby="try-title">
@@ -131,7 +135,7 @@ export default function TryIndexPage() {
         <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
           {promises.map(({ icon: Icon, title, text }) => (
             <li key={title} data-reveal="" className="border-t-2 border-[#0b2b28] pt-5">
-              <Icon className="size-7 text-[#0b7a75]" aria-hidden="true" />
+              <Icon className="size-7 text-[#0b6560]" aria-hidden="true" />
               <h3 className="mt-4 text-2xl leading-tight font-semibold text-balance">{title}</h3>
               <p className="mt-2 text-lg leading-relaxed text-[#46615d]">{text}</p>
             </li>
@@ -140,8 +144,8 @@ export default function TryIndexPage() {
         <ul className="mt-14 grid gap-5 md:mt-20 md:grid-cols-2 xl:grid-cols-3">
           {workflowPages.map((page) => (
             <li key={page.slug} data-reveal="" className="flex flex-col rounded-3xl bg-white p-6 shadow-[0_30px_80px_rgb(8_60_56/.1)] md:p-8">
-              <h3 className="flex items-center gap-2.5 text-xl font-semibold"><ServiceIcon slug={page.slug} className="size-6 text-[#0b7a75]" />{serviceFor(page.slug).name}</h3>
-              <ul className="mt-5 mb-6 flex flex-col gap-3 text-lg">{page.why.map((reason) => <li key={reason.short} className="flex gap-3 leading-snug"><Check className="mt-1 size-4.5 shrink-0 text-[#0b7a75]" strokeWidth={3} aria-hidden="true" />{reason.short}</li>)}</ul>
+              <h3 className="flex items-center gap-2.5 text-xl font-semibold"><ServiceIcon slug={page.slug} className="size-6 text-[#0b6560]" />{serviceFor(page.slug).name}</h3>
+              <ul className="mt-5 mb-6 flex flex-col gap-3 text-lg">{page.why.map((reason) => <li key={reason.short} className="flex gap-3 leading-snug"><Check className="mt-1 size-4.5 shrink-0 text-[#0b6560]" strokeWidth={3} aria-hidden="true" />{reason.short}</li>)}</ul>
               <Link href={`${workflowPath(page.slug)}#why`} aria-label={`See why, for ${serviceFor(page.slug).name}`} className="mt-auto flex min-h-11 items-center gap-2 font-semibold text-[#0b6560] underline-offset-4 hover:underline">See why<ArrowRight className="size-4.5" aria-hidden="true" /></Link>
             </li>
           ))}
@@ -159,8 +163,8 @@ export default function TryIndexPage() {
                   {computer ? <LaptopFrame src={screenOf(r.slug, r.shot, 'b')} sizes="544px" className="absolute top-14 left-2 w-[34rem]" /> : <PhoneFrame src={screenOf(r.slug, r.shot, r.side)} sizes="176px" className="absolute top-8 left-1/2 w-44 -translate-x-1/2" />}
                 </div>
                 <div className="mt-5 border-t-2 border-[#0b2b28] pt-4">
-                  <span className={`${css.display} font-semibold text-[#0b7a75]`} aria-hidden="true">0{i + 1}</span>
-                  <h3 className="mt-1 text-xl leading-snug font-semibold"><span className="block text-[#0b7a75]">{r.who}</span>{r.title}</h3>
+                  <span className={`${css.display} font-semibold text-[#0b6560]`} aria-hidden="true">0{i + 1}</span>
+                  <h3 className="mt-1 text-xl leading-snug font-semibold"><span className="block text-[#0b6560]">{r.who}</span>{r.title}</h3>
                   <p className="mt-2 leading-relaxed text-[#46615d]">{r.text}</p>
                 </div>
               </li>

@@ -364,7 +364,7 @@ export function WorkflowStage({ demo, name, start, next, onClose }: Props) {
             ) : (
               <>
                 <div className="min-w-0 flex-1 basis-full sm:basis-0" aria-live="polite">
-                  <p className="flex items-center gap-2 text-[13px] font-semibold text-[#0b7a75]">
+                  <p className="flex items-center gap-2 text-[13px] font-semibold text-[#0b6560]">
                     <span className="rounded-md bg-[#fdeccf] px-1.5 py-0.5 text-[#7e4804]">{roleOf(step.role).name}</span>
                     Step {index + 1} of {steps.length}
                   </p>
@@ -496,7 +496,7 @@ function Phone({ role, api, app, pick, bare }: FrameProps & { bare?: boolean }) 
             const waiting = a.badge?.(api.s) ?? 0
             const on = a === current
             return (
-              <button key={a.key} type="button" aria-current={on ? 'page' : undefined} onClick={() => pick(a.key)} className={`relative flex h-13 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium ${on ? 'text-[#0b7a75]' : 'text-[#5d6b6a]'}`}>
+              <button key={a.key} type="button" aria-current={on ? 'page' : undefined} onClick={() => pick(a.key)} className={`relative flex h-13 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium ${on ? 'text-[#0b6560]' : 'text-[#5d6b6a]'}`}>
                 <Icon className="size-5" aria-hidden="true" />
                 <span className="max-w-full truncate px-0.5">{a.name}</span>
                 {waiting > 0 && <Badge n={waiting} />}
@@ -582,7 +582,7 @@ function Computer({ role, api, app, pick, mode, plain, commands, say }: FramePro
             }}
           >
             <label className="flex h-10 w-full max-w-md items-center gap-2 rounded-xl bg-white/92 px-3 text-sm shadow-lg">
-              <Command className="size-4 shrink-0 text-[#0b7a75]" aria-hidden="true" />
+              <Command className="size-4 shrink-0 text-[#0b6560]" aria-hidden="true" />
               <span className="sr-only">Tell the workspace what to do</span>
               <input ref={input} onFocus={() => setAsking(true)} onBlur={() => setTimeout(() => setAsking(false), 180)} placeholder={`${commands[0].say}`} maxLength={80} autoComplete="off" className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#5d6b6a]" />
             </label>
@@ -628,7 +628,7 @@ function Computer({ role, api, app, pick, mode, plain, commands, say }: FramePro
               const waiting = a.badge?.(api.s) ?? 0
               return (
                 <button key={a.key} type="button" onClick={() => pick(a.key)} className="relative flex h-14 min-w-18 flex-col items-center justify-center gap-1 rounded-xl px-2 text-[11px] font-medium text-[#1f3130] transition hover:-translate-y-1 hover:bg-white">
-                  <Icon className="size-5.5 text-[#0b7a75]" aria-hidden="true" />
+                  <Icon className="size-5.5 text-[#0b6560]" aria-hidden="true" />
                   {a.name}
                   {waiting > 0 && <Badge n={waiting} />}
                   {wins.some((w) => w.key === a.key) && <span className="absolute bottom-0.5 size-1 rounded-full bg-[#0b7a75]" />}
@@ -668,7 +668,7 @@ function Window({ win, title, icon: Icon, front, onFront, onMove, onMax, onClose
         onDoubleClick={onMax}
         className={`flex h-10 shrink-0 touch-none items-center gap-2 border-b border-black/8 pl-3.5 select-none ${front ? 'bg-white' : 'bg-[#e6eded]'} ${win.max ? '' : 'cursor-grab active:cursor-grabbing'}`}
       >
-        <Icon className="size-4 text-[#0b7a75]" aria-hidden="true" />
+        <Icon className="size-4 text-[#0b6560]" aria-hidden="true" />
         <h3 className="flex-1 text-sm font-semibold">{title}</h3>
         <button type="button" aria-label={win.max ? `Make ${title} smaller` : `Make ${title} larger`} onClick={onMax} className="flex size-10 items-center justify-center hover:bg-black/6">{win.max ? <Minus className="size-4" /> : <Square className="size-3.5" />}</button>
         <button type="button" aria-label={`Close ${title}`} onClick={onClose} className="flex size-10 items-center justify-center hover:bg-[#c9402e] hover:text-white"><X className="size-4" /></button>

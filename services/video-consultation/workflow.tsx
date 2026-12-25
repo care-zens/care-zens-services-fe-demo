@@ -158,7 +158,7 @@ function Records({ s, set, send, open }: P) {
       <Split>
         <Card glow className="flex flex-col gap-3">
           <Row left={<Tile icon={FileHeart} />} title="Prescription" sub="Dr. Ananya Rao, today" right={<Pill><Check className="size-3.5" />Signed</Pill>} />
-          {medicines.filter((m) => s.rx.includes(m.id)).map((m) => <Row key={m.id} className="border-t border-black/6 pt-3" left={<PillIcon className="size-5 text-[#0b7a75]" aria-hidden="true" />} title={m.name} sub={`${m.how}, ${m.days} days`} />)}
+          {medicines.filter((m) => s.rx.includes(m.id)).map((m) => <Row key={m.id} className="border-t border-black/6 pt-3" left={<PillIcon className="size-5 text-[#0b6560]" aria-hidden="true" />} title={m.name} sub={`${m.how}, ${m.days} days`} />)}
           <Btn g="pharmacy" disabled={s.sent} onClick={() => { set((d) => { d.sent = true }); send('patient', 'doctor', 'Prescription sent to a pharmacy') }}>{s.sent ? <><Check className="size-4" />Sent to a pharmacy nearby</> : 'Send to a pharmacy nearby'}</Btn>
         </Card>
         <Card className="flex flex-col gap-3">

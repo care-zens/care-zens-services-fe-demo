@@ -57,7 +57,7 @@ export function Tilted({ shot, label }: { shot: Shot; label: string }) {
       ) : (
         <>
           <div className={`${css.desk} absolute top-4 left-[12%] w-[44rem] overflow-hidden rounded-2xl sm:w-[56rem] lg:top-[13%] lg:left-[10%] lg:w-[66rem]`}>
-            <Image src={shot.b} alt="" width={1720} height={1052} sizes="(min-width: 640px) 1056px, 704px" preload className="block w-full" />
+            <Image src={shot.b} alt="" width={1720} height={1052} sizes="(min-width: 640px) 1056px, 680px" preload fetchPriority="high" className="block w-full" />
           </div>
           <Handset src={shot.a} className="absolute top-16 left-5 w-36 sm:top-28 sm:w-52 lg:top-[31%] lg:left-0 lg:w-56" />
         </>
@@ -94,9 +94,9 @@ export function Questions({ faqs }: { faqs: Faq[] }) {
     <div className="border-t-2 border-[#0b2b28]">
       {faqs.map(({ question, answer }) => (
         <details key={question} className="faq group border-b border-[#0b2b28]/18">
-          <summary className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-semibold tracking-tight transition-colors hover:text-[#0b7a75] md:text-2xl [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-semibold tracking-tight transition-colors hover:text-[#0b6560] md:text-2xl [&::-webkit-details-marker]:hidden">
             {question}
-            <Plus className="size-7 shrink-0 text-[#0b7a75] transition-transform duration-300 group-open:rotate-45" aria-hidden="true" />
+            <Plus className="size-7 shrink-0 text-[#0b6560] transition-transform duration-300 group-open:rotate-45" aria-hidden="true" />
           </summary>
           <p className="max-w-3xl pb-7 text-lg leading-relaxed text-[#46615d]">{answer}</p>
         </details>

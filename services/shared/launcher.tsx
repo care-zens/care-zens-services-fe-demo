@@ -86,7 +86,7 @@ export function Launcher({ slug, name, people, next }: Props) {
               const { icon: Icon, name: label, text } = modes[key]
               return (
                 <button key={key} type="button" aria-pressed={mode === key} onClick={() => setMode(key)} className="flex flex-col items-start gap-2 rounded-2xl p-3.5 text-left ring-1 ring-[#0b2b28]/14 transition ring-inset hover:bg-[#edf6f3] aria-pressed:bg-[#e3f3ef] aria-pressed:ring-2 aria-pressed:ring-[#0b7a75] sm:p-4">
-                  <Icon className="size-6 text-[#0b7a75]" aria-hidden="true" />
+                  <Icon className="size-6 text-[#0b6560]" aria-hidden="true" />
                   <span><span className="block leading-tight font-semibold">{label}</span><span className="mt-0.5 block text-sm leading-snug text-[#46615d]">{text}</span></span>
                 </button>
               )
