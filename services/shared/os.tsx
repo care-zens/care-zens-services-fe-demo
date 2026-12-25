@@ -37,21 +37,21 @@ export function Bar({ badge, links, inside, launch }: { badge: string; links: [i
       <span ref={meter} aria-hidden="true" className="fixed inset-x-0 top-0 z-[52] h-0.75 origin-left scale-x-0 bg-[#f2a541]" />
       <div className="fixed inset-x-2.5 top-2.5 z-50 rounded-[2rem] border border-white/16 bg-[#06201e]/95 text-white shadow-[0_14px_40px_rgb(3_20_19/.28)] sm:inset-x-3.5 sm:top-3.5">
         <nav aria-label="Main" className="flex h-15 items-center gap-1 pr-2 pl-4 sm:pl-5">
-          <Link href="/" className="mr-auto flex min-h-11 items-center gap-1.5 text-lg font-bold tracking-tight lg:mr-4">
+          <Link href="/" className={`mr-auto flex min-h-11 items-center gap-1.5 text-lg font-bold tracking-tight ${inside ? 'xl:mr-4' : 'lg:mr-4'}`}>
             <Image src="/icon.svg" alt="" width={26} height={26} aria-hidden="true" />
             <span>Care<span className="text-[#7fe8dc]">zens</span></span>
-            <span className="ml-1 rounded-full bg-[#f2a541]/20 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-[#ffcd8a] max-[420px]:hidden">{badge}</span>
+            <span className={`ml-1 rounded-full bg-[#f2a541]/20 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-[#ffcd8a] ${inside ? 'max-sm:hidden xl:max-[1400px]:hidden' : 'max-[420px]:hidden'}`}>{badge}</span>
           </Link>
-          <ul className="mr-auto hidden items-center lg:flex">
+          <ul className={`mr-auto hidden items-center ${inside ? 'xl:flex' : 'lg:flex'}`}>
             {links.map(([id, label]) => <li key={id}><a href={`#${id}`} className="flex h-11 items-center rounded-full px-3 text-[15px] text-[#c3dad7] transition hover:bg-white/8 hover:text-white">{label}</a></li>)}
             {inside && <li><Link href="/" className="flex h-11 items-center rounded-full px-3 text-[15px] text-[#c3dad7] transition hover:bg-white/8 hover:text-white">All workflows</Link></li>}
           </ul>
           {launch && <LaunchLink slug={launch} className="hidden h-11 items-center gap-2 rounded-full px-4.5 text-[15px] font-semibold ring-1 ring-white/28 transition hover:bg-white/10 md:flex"><Power className="size-4" aria-hidden="true" />Launch</LaunchLink>}
-          <EarlyAccessLink className="ml-1.5 h-11 rounded-full bg-[#f2a541] px-4.5 text-[15px] font-semibold text-[#241503] transition hover:brightness-105">Early access</EarlyAccessLink>
-          <button type="button" aria-expanded={open} aria-controls="bar-menu" aria-label={open ? 'Close the menu' : 'Open the menu'} onClick={() => setOpen(!open)} className="flex size-11 items-center justify-center rounded-full hover:bg-white/10 lg:hidden">{open ? <X className="size-5.5" aria-hidden="true" /> : <Menu className="size-5.5" aria-hidden="true" />}</button>
+          <EarlyAccessLink className="ml-1.5 h-11 rounded-full bg-[#f2a541] px-4.5 text-[15px] font-semibold whitespace-nowrap text-[#241503] max-[340px]:px-3 max-[340px]:text-sm max-[300px]:hidden transition hover:brightness-105">Early access</EarlyAccessLink>
+          <button type="button" aria-expanded={open} aria-controls="bar-menu" aria-label={open ? 'Close the menu' : 'Open the menu'} onClick={() => setOpen(!open)} className={`flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-white/10 ${inside ? 'xl:hidden' : 'lg:hidden'}`}>{open ? <X className="size-5.5" aria-hidden="true" /> : <Menu className="size-5.5" aria-hidden="true" />}</button>
         </nav>
         {open && (
-          <ul id="bar-menu" className="border-t border-white/12 p-2 lg:hidden" onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)}>
+          <ul id="bar-menu" className={`border-t border-white/12 p-2 ${inside ? 'xl:hidden' : 'lg:hidden'}`} onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)}>
             {links.map(([id, label]) => <li key={id}><a href={`#${id}`} className="flex min-h-12 items-center rounded-2xl px-4 text-[17px] hover:bg-white/8">{label}</a></li>)}
             {launch && <li><LaunchLink slug={launch} className="flex min-h-12 items-center rounded-2xl px-4 text-[17px] font-semibold text-[#ffcd8a] hover:bg-white/8">Launch the workflow</LaunchLink></li>}
             <li><Link href="/" className="flex min-h-12 items-center rounded-2xl px-4 text-[17px] hover:bg-white/8">All workflows</Link></li>

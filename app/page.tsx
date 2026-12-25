@@ -83,7 +83,7 @@ export default function TryIndexPage() {
 
       <section className={`${css.silk} overflow-hidden pb-16 md:pb-24`} aria-labelledby="try-title">
         <Silk />
-        <div className="grid items-center gap-8 lg:min-h-[min(56rem,100svh)] lg:grid-cols-[minmax(0,38rem)_1fr] lg:gap-10 lg:pl-[max(2.5rem,calc((100%-82rem)/2))]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:min-h-[min(56rem,100svh)] lg:grid-cols-[minmax(0,38rem)_1fr] lg:gap-10 lg:pl-[max(2.5rem,calc((100%-82rem)/2))]">
           <div className="z-10 flex flex-col items-start gap-5 px-5 pt-28 md:px-10 md:pt-36 lg:px-0 lg:py-32">
             <p className="rounded-full bg-white/10 px-4 py-1.5 text-[15px] font-medium text-[#d6ece9]">Launching soon. Sample data, no sign-up</p>
             <h1 id="try-title" className="text-[clamp(2.8rem,min(6vw,11vh),5.75rem)] leading-none">See both sides <em>of care.</em></h1>

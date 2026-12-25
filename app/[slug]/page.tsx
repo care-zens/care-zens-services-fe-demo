@@ -76,7 +76,7 @@ export default async function TryPage({ params }: Props) {
 
       <section className={`${css.silk} overflow-hidden pb-16 md:pb-24`} aria-labelledby="try-title">
         <Silk />
-        <div className="grid items-center gap-8 lg:min-h-[min(56rem,100svh)] lg:grid-cols-[minmax(0,38rem)_1fr] lg:gap-10 lg:pl-[max(2.5rem,calc((100%-82rem)/2))]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:min-h-[min(56rem,100svh)] lg:grid-cols-[minmax(0,38rem)_1fr] lg:gap-10 lg:pl-[max(2.5rem,calc((100%-82rem)/2))]">
           <div className="z-10 flex flex-col items-start gap-5 px-5 pt-28 md:px-10 md:pt-36 lg:px-0 lg:py-32">
             <p className="flex items-center gap-2 rounded-full bg-white/10 py-1.5 pr-4 pl-3 text-[15px] font-medium text-[#d6ece9]"><ServiceIcon slug={slug} className="size-4.5 text-[#f2a541]" />Launching soon. Sample data, no sign-up</p>
             <h1 id="try-title" className="text-[clamp(2.6rem,min(5.2vw,10vh),5.1rem)] leading-[1.02]">{page.headline.replace(page.accent, '')}<em>{page.accent}</em></h1>
