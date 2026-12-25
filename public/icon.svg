@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260" fill="none">
+  <defs>
+    <linearGradient id="carezens-teal" x1="34" y1="44" x2="221" y2="249" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00C9AD"/>
+      <stop offset="1" stop-color="#078B99"/>
+    </linearGradient>
+    <linearGradient id="carezens-pulse" x1="44" y1="150" x2="205" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB21A"/>
+      <stop offset="1" stop-color="#FF8A00"/>
+    </linearGradient>
+  </defs>
+  <path
+    d="M211 83C181 55 144 43 106 52C57 64 24 105 24 151C24 201 63 240 112 246C149 251 185 237 211 217"
+    stroke="url(#carezens-teal)"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+  <circle cx="211" cy="83" r="13" fill="#078F9A"/>
+  <circle cx="211" cy="217" r="13" fill="#078F9A"/>
+  <path
+    d="M48 150H84L106 111L128 190L151 126L168 150H202"
+    stroke="url(#carezens-pulse)"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

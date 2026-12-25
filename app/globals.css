@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1d1d1f;
+  --card: #f5f5f7;
+  --card-foreground: #1d1d1f;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+  --primary: #0b7a75;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f7;
+  --secondary-foreground: #1d1d1f;
+  --muted: #f5f5f7;
+  --muted-foreground: #6e6e73;
+  --accent: #f2a541;
+  --accent-foreground: #1d1d1f;
+  --destructive: #c0392b;
+  --border: #d2d2d7;
+  --input: #d2d2d7;
+  --ring: #0b7a75;
+  --ink: #082523;
+  --ink-foreground: #f5f5f7;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    /* Keeps content clear of the notch when a phone is held sideways. */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+}
+
+/* A text link with room for a finger: 44px tall on touch screens, compact with a mouse. */
+@utility tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  @media (any-pointer: coarse) {
+    min-height: 2.75rem;
+  }
+}
+
+/* A ring that spreads out from a play button. */
+.play-ring {
+  animation: play-ring 2.4s ease-out infinite;
+}
+@keyframes play-ring {
+  from {
+    opacity: 0.55;
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+@utility animate-dialog {
+  animation: dialog-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Scroll reveal. components/reveal-observer.tsx changes the attribute's value. */
+[data-reveal='hidden'] {
+  opacity: 0;
+}
+[data-reveal='in'] {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise,
+  .animate-dialog,
+  .play-ring {
+    animation: none;
+  }
+}
+
+/* The launch page is only for opening a workflow. */
+body:has([data-launch]) > footer {
+  display: none;
+}
+
+/* The moving background rests while a workflow covers it. */
+body:has([data-workflow-stage]) [data-launch] > canvas {
+  display: none;
+}

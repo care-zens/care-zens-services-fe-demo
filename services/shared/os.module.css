@@ -1,0 +1,163 @@
+/* The look of careos.carezens.com: big two-colour headlines and full-width panels that slide over each other. */
+.page {
+  background: #061b19;
+}
+.page :is(h1, h2, h3),
+.display {
+  font-family: var(--font-sora), system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+.page :is(h1, h2) {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.page h3 {
+  letter-spacing: -0.02em;
+}
+.page :is(h1, h2) em {
+  font-style: normal;
+  color: var(--second);
+}
+
+.panel {
+  --second: #0b7a75;
+  position: relative;
+  isolation: isolate;
+  margin-top: -2rem;
+  padding: 5.25rem 1.25rem 7.5rem;
+  border-radius: 2rem 2rem 0 0;
+  background: #edf6f3;
+  color: #10201f;
+  scroll-margin-top: 0;
+}
+@media (min-width: 768px) {
+  .panel {
+    margin-top: -3rem;
+    padding: 7.5rem max(2.5rem, calc((100% - 82rem) / 2)) 9.5rem;
+    border-radius: 3rem 3rem 0 0;
+  }
+}
+.white {
+  background: #fff;
+}
+.sage {
+  background: #dfeae6;
+}
+.dark {
+  --second: #7fe8dc;
+  color: #fff;
+  background: radial-gradient(69rem 44rem at 85% 0, #0e554f, transparent 70%), #082523;
+}
+.teal {
+  --second: #b9fff5;
+  color: #fff;
+  background: #0b7a75;
+}
+.amber {
+  --second: #7a3d00;
+  color: #241503;
+  background: #f2a541;
+}
+/* The scroll story fills the panel from edge to edge. */
+.flush {
+  padding-inline: 0;
+  padding-bottom: 0;
+}
+
+.silk {
+  --second: #7fe8dc;
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  background:
+    radial-gradient(60% 70% at 78% 30%, #13857d, transparent 70%),
+    radial-gradient(50% 60% at 95% 100%, rgb(242 165 65 / 0.45), transparent 70%),
+    linear-gradient(135deg, #082523, #0a4a45);
+}
+.closing {
+  --second: #ffc678;
+}
+
+/* The tilted computer of the opening. It straightens while the page scrolls. */
+.show {
+  perspective: 1900px;
+}
+.desk {
+  transform-origin: 0 50%;
+  transform: rotateY(-22deg) rotateX(7deg) rotateZ(1.5deg);
+  box-shadow: -30px 60px 120px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+.phone {
+  box-shadow: 0 40px 80px rgb(0 0 0 / 0.6), 0 0 0 1.5px #48585a;
+}
+.done {
+  position: absolute;
+  z-index: 3;
+  right: 1.25rem;
+  bottom: 3.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 21rem;
+  padding: 0.75rem 1.4rem 0.75rem 0.75rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #0b2b28;
+  box-shadow: 0 26px 60px rgb(0 0 0 / 0.4);
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.35s,
+    translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.on {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (min-width: 1024px) {
+  .done {
+    right: 9%;
+    bottom: 9.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 1024px) {
+    .desk {
+      animation: desk 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .phone {
+      animation: phone 1.2s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    .show {
+      animation: lift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 90vh;
+    }
+  }
+}
+@keyframes desk {
+  from {
+    opacity: 0;
+    transform: rotateY(-55deg) rotateX(14deg) translateX(180px);
+  }
+}
+@keyframes phone {
+  from {
+    opacity: 0;
+    transform: translateY(160px);
+  }
+}
+@keyframes lift {
+  to {
+    transform: translateY(-50px);
+    perspective: 5200px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .done {
+    transition: none;
+  }
+}
