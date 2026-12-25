@@ -1,0 +1,195 @@
+/* The button the guide wants next. components/stage.tsx puts the attribute on it. */
+.stage :global([data-next]) {
+  position: relative;
+  z-index: 5;
+  animation: next 1.5s ease-in-out infinite;
+}
+@keyframes next {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px #f2a541, 0 0 0 5px rgb(242 165 65 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 3px #f2a541, 0 0 0 13px rgb(242 165 65 / 0.12);
+  }
+}
+
+.stage {
+  background:
+    radial-gradient(60rem 40rem at 12% -10%, rgb(23 163 155 / 0.5), transparent 70%),
+    radial-gradient(50rem 36rem at 100% 105%, rgb(242 165 65 / 0.34), transparent 70%),
+    radial-gradient(40rem 30rem at 70% 0%, rgb(38 92 140 / 0.3), transparent 70%),
+    #061c1b;
+}
+
+.wallpaper {
+  background:
+    radial-gradient(90% 80% at 0% 0%, #14988f, transparent 65%),
+    radial-gradient(70% 70% at 100% 100%, #d99133, transparent 70%),
+    #07413d;
+}
+
+.device {
+  animation: device-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes device-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(26px) rotateX(7deg) scale(0.96);
+  }
+}
+
+.body > * {
+  animation: body-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes body-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.window {
+  animation: window-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* A message on its way from one device to the other. */
+.packet {
+  animation: packet 1.5s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+@keyframes packet {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateX(var(--from)) scale(0.5);
+  }
+  18%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateX(var(--to)) scale(0.8);
+  }
+}
+
+.toast {
+  animation: toast 4s both;
+}
+@keyframes toast {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+  8%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.glow {
+  box-shadow: 0 0 0 1.5px #17a39b, 0 14px 34px -18px rgb(11 122 117 / 0.6);
+}
+.beat {
+  animation: beat 1.6s ease-in-out infinite;
+}
+@keyframes beat {
+  50% {
+    box-shadow: 0 0 0 6px rgb(242 165 65 / 0.22);
+  }
+}
+.route {
+  transition: stroke-dasharray 1s linear;
+}
+.mover {
+  transition:
+    left 1s linear,
+    top 1s linear;
+}
+
+/* Voice bars in the sample call. */
+.voice i {
+  display: block;
+  width: 4px;
+  height: 100%;
+  border-radius: 4px;
+  background: currentColor;
+  transform: scaleY(0.2);
+  animation: voice 0.9s ease-in-out infinite alternate;
+}
+.voice i:nth-child(2n) {
+  animation-duration: 0.6s;
+}
+.voice i:nth-child(3n) {
+  animation-duration: 1.15s;
+}
+@keyframes voice {
+  to {
+    transform: scaleY(1);
+  }
+}
+.ripple::before,
+.ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgb(120 230 220 / 0.6);
+  animation: ripple 2.6s ease-out infinite;
+}
+.ripple::after {
+  animation-delay: 1.3s;
+}
+@keyframes ripple {
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.hand {
+  transition:
+    left 0.75s cubic-bezier(0.5, 0, 0.2, 1),
+    top 0.75s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.press {
+  animation: press 0.35s ease;
+}
+@keyframes press {
+  50% {
+    transform: scale(0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage :global([data-next]) {
+    animation: none;
+    box-shadow: 0 0 0 4px #f2a541;
+  }
+  .device,
+  .body > *,
+  .window,
+  .packet,
+  .beat,
+  .voice i,
+  .ripple::before,
+  .ripple::after {
+    animation: none;
+  }
+  .voice i {
+    transform: scaleY(0.6);
+  }
+  .packet {
+    display: none;
+  }
+}
