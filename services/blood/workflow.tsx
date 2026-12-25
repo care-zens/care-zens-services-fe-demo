@@ -36,7 +36,7 @@ function Progress({ s, set, send }: P) {
       <Card glow><Track stages={stages} at={stageOf(s)} /></Card>
       <div className="flex flex-col gap-3">
         <Card><Row left={<span className="flex size-10 items-center justify-center rounded-xl bg-[#d8503d] font-semibold text-white">{s.group}</span>} title="2 units for Rohan Sen" sub="Operation tomorrow, Riverside Hospital" /></Card>
-        {s.donor === 'yes' && <Card glow><Row left={<Face name="Aditi" />} title="Aditi agreed to help" sub="She chose to share her number: 98xxx xx210" right={<Phone className="size-5 text-[#0b7a75]" aria-hidden="true" />} /></Card>}
+        {s.donor === 'yes' && <Card glow><Row left={<Face name="Aditi" />} title="Aditi agreed to help" sub="She chose to share her number: 98xxx xx210" right={<Phone className="size-5 text-[#0b6560]" aria-hidden="true" />} /></Card>}
         {s.issued && <Card why={3} glow><Row left={<Tile icon={BellOff} />} title="The request closed by itself" sub="The other donors were told. Nobody calls them next week." right={<Pill><Check className="size-3.5" />Closed</Pill>} /></Card>}
         {s.issued && <Btn g="thanks" disabled={s.thanked} onClick={() => { set((d) => { d.thanked = true }); send('family', 'donor', 'Thank you from Rohan’s family') }}><Heart className="size-4" />{s.thanked ? 'Your thanks was sent' : 'Thank the donor'}</Btn>}
       </div>
@@ -115,7 +115,7 @@ function Ask({ s, set, send }: P) {
           <>
             <div data-why={1} className="flex flex-col gap-2 rounded-2xl bg-[#fdf6ea] p-3.5">
               <Title sub="Only you see this. The centre checks again and decides.">Can you donate today?</Title>
-              {['I weigh more than 45 kg', 'My last donation was over 4 months ago', 'I feel well today'].map((x) => <p key={x} className="flex items-center gap-2 text-sm"><Check className={`size-4 shrink-0 ${s.check ? 'text-[#0b7a75]' : 'text-black/25'}`} strokeWidth={3} aria-hidden="true" />{x}</p>)}
+              {['I weigh more than 45 kg', 'My last donation was over 4 months ago', 'I feel well today'].map((x) => <p key={x} className="flex items-center gap-2 text-sm"><Check className={`size-4 shrink-0 ${s.check ? 'text-[#0b6560]' : 'text-black/25'}`} strokeWidth={3} aria-hidden="true" />{x}</p>)}
               <Btn g="check" tone={s.check ? 'soft' : 'solid'} disabled={s.check} onClick={() => set((d) => { d.check = true })}>{s.check ? 'You can donate' : 'All three are true'}</Btn>
             </div>
             <p className="rounded-xl bg-[#eef6f5] p-3 text-sm">The family cannot see your name or number. They will, only if you agree.</p>

@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* A phone held sideways. */
+@custom-variant short (@media (max-height: 430px));
+
 @theme inline {
   --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --color-ring: var(--ring);

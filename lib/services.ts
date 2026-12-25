@@ -140,7 +140,7 @@ export const services: Service[] = [
     extra: {
       title: 'The ride home, and the care after it.',
       edges: [
-        ['Local operators, checked by us', 'Verified partners, in smaller towns as well as cities.'],
+        ['Local operators, checked by us', 'We check each operator’s licence and vehicle papers before listing them.'],
         ['The hospital knows you are coming', 'It is alerted before the ambulance arrives.'],
         ['The whole family can follow', 'Share one live trip with everyone who is waiting.'],
       ],

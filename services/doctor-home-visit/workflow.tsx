@@ -47,7 +47,7 @@ function Request({ s, set, send, open }: P) {
     <Screen>
       <Label>Who needs care?</Label>
       <Split>
-        {people.map((p) => <button key={p.id} type="button" data-g={p.id === 'Kamala Sen' ? 'who' : undefined} aria-pressed={s.who === p.id} onClick={() => set((d) => { d.who = p.id })} className="rounded-2xl text-left"><Card glow={s.who === p.id}><Row left={<Tile icon={p.icon} tone={s.who === p.id ? 'teal' : 'grey'} />} title={p.id} sub={p.sub} right={s.who === p.id && <Check className="size-5 text-[#0b7a75]" />} /></Card></button>)}
+        {people.map((p) => <button key={p.id} type="button" data-g={p.id === 'Kamala Sen' ? 'who' : undefined} aria-pressed={s.who === p.id} onClick={() => set((d) => { d.who = p.id })} className="rounded-2xl text-left"><Card glow={s.who === p.id}><Row left={<Tile icon={p.icon} tone={s.who === p.id ? 'teal' : 'grey'} />} title={p.id} sub={p.sub} right={s.who === p.id && <Check className="size-5 text-[#0b6560]" />} /></Card></button>)}
       </Split>
       <Label>What is it about?</Label>
       <div className="flex flex-wrap gap-1.5">{['Knee pain', 'Weakness', 'Fever', 'Regular check'].map((n) => <Chip key={n} on={s.need === n} onClick={() => set((d) => { d.need = n })}>{n}</Chip>)}</div>
@@ -101,13 +101,13 @@ function Requests({ s, set, send, open }: P) {
     <Screen>
       <Card glow={!s.accepted} className="flex flex-col gap-3">
         <Row left={<Face name={s.who} />} title={s.who} sub={`${s.need}, ${s.when.toLowerCase()}`} right={<Pill tone={s.confirmed ? 'teal' : 'amber'}>{s.confirmed ? 'Confirmed' : s.accepted ? 'Waiting' : 'New'}</Pill>} />
-        <p className="flex items-center gap-2 text-sm"><MapPin className="size-4 text-[#0b7a75]" aria-hidden="true" />2.3 km from your clinic, third floor, no lift</p>
+        <p className="flex items-center gap-2 text-sm"><MapPin className="size-4 text-[#0b6560]" aria-hidden="true" />2.3 km from your clinic, third floor, no lift</p>
         <Btn g="accept" disabled={s.accepted} onClick={() => { set((d) => { d.accepted = true }); send('doctor', 'patient', 'Dr. Menon can come') }}>{s.accepted ? 'Accepted' : `Accept for ${rupees(900)}`}</Btn>
       </Card>
       {s.confirmed && <Btn tone="soft" onClick={() => open('doctor', 'route')}><Navigation className="size-4" />Open the route</Btn>}
       <Card why={1} glow={s.confirmed && !s.bag} className="flex flex-col gap-3">
         <Row left={<Tile icon={BriefcaseMedical} tone="amber" />} title={`Your bag for: ${s.need.toLowerCase()}`} sub="Listed from what the family told you" right={s.bag && <Pill><Check className="size-3.5" />Packed</Pill>} />
-        <ul className="grid grid-cols-2 gap-1.5 text-[13px] font-medium">{['Pressure cuff', 'Thermometer', ...bags[s.need]].map((x) => <li key={x} className="flex items-center gap-1.5 rounded-lg bg-[#eef6f5] px-2.5 py-2"><Check className={`size-3.5 shrink-0 ${s.bag ? 'text-[#0b7a75]' : 'text-black/25'}`} strokeWidth={3} aria-hidden="true" />{x}</li>)}</ul>
+        <ul className="grid grid-cols-2 gap-1.5 text-[13px] font-medium">{['Pressure cuff', 'Thermometer', ...bags[s.need]].map((x) => <li key={x} className="flex items-center gap-1.5 rounded-lg bg-[#eef6f5] px-2.5 py-2"><Check className={`size-3.5 shrink-0 ${s.bag ? 'text-[#0b6560]' : 'text-black/25'}`} strokeWidth={3} aria-hidden="true" />{x}</li>)}</ul>
         {!s.bag && <Btn g="bag" disabled={!s.confirmed} onClick={() => { set((d) => { d.bag = true }); send('doctor', 'patient', 'The bag is packed for this visit') }}>Everything is in the bag</Btn>}
       </Card>
     </Screen>

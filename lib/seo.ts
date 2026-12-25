@@ -71,6 +71,12 @@ export function pageMetadata({
 export const organizationId = `${site.mainUrl}/#organization`
 export const websiteId = `${site.url}/#website`
 
+/** Who runs this website, and its name in search results. The home page carries both. */
+export const siteJsonLd = [
+  { '@type': 'Organization', '@id': organizationId, name: site.name, legalName: site.legalName, url: site.mainUrl, logo: `${site.mainUrl}/apple-icon.png` },
+  { '@type': 'WebSite', '@id': websiteId, name: 'Carezens Services', alternateName: 'services.carezens.com', url: site.url, inLanguage: 'en', publisher: { '@id': organizationId } },
+]
+
 /** Breadcrumb list for structured data. Each item is [name, path]. */
 export function breadcrumbJsonLd(items: Array<[name: string, path: string]>) {
   return {

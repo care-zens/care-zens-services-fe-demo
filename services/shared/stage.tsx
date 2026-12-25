@@ -151,10 +151,15 @@ export function WorkflowStage({ demo, name, start, next, onClose }: Props) {
   // Marks the next button and keeps it in view.
   useEffect(() => {
     let marked: HTMLElement | null = null
+    let looks = 0
     const mark = () => {
       const el = guide && !finished ? (target() ?? null) : null
-      if (el === marked && (!el || el.hasAttribute('data-next'))) return
-      marked?.removeAttribute('data-next')
+      // The screen can still be moving when the button appears, so look a few more times.
+      if (el === marked && (!el || (el.hasAttribute('data-next') && ++looks > 8))) return
+      if (el !== marked) {
+        marked?.removeAttribute('data-next')
+        looks = 0
+      }
       marked = el
       if (!el) return
       el.setAttribute('data-next', '')
@@ -259,7 +264,7 @@ export function WorkflowStage({ demo, name, start, next, onClose }: Props) {
   return (
     <Shell box={box} label={`${name}: interactive workflow with sample data`} onClose={onClose}>
       <div className={"flex h-dvh flex-col"}>
-        <header className="flex shrink-0 items-center gap-2 px-3 pt-[max(.5rem,env(safe-area-inset-top))] pb-2 sm:px-5">
+        <header className="flex shrink-0 items-center gap-2 px-3 pt-[max(.5rem,env(safe-area-inset-top))] pb-2 sm:px-5 short:py-1">
           <p className="mr-1 hidden min-w-0 flex-col leading-tight lg:flex">
             <span className="truncate text-sm font-semibold">{name}</span>
             <span className="text-xs text-[#f6c27a]">Sample data</span>
@@ -352,8 +357,8 @@ export function WorkflowStage({ demo, name, start, next, onClose }: Props) {
           )}
         </div>
 
-        <footer className="relative z-10 shrink-0 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] sm:px-5 sm:pb-4">
-          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-white p-2.5 pl-4 text-[#10201f] shadow-2xl sm:flex-nowrap">
+        <footer className="relative z-10 shrink-0 px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] sm:px-5 sm:pb-4 short:pt-1 short:pb-1">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-white p-2.5 pl-4 text-[#10201f] shadow-2xl max-[340px]:gap-x-2 max-[340px]:pl-2.5 sm:flex-nowrap short:flex-nowrap short:py-1.5">
             {finished || !guide ? (
               <>
                 <p className="min-w-0 flex-1 text-sm font-medium">{finished ? 'Workflow complete. Every screen stays open to explore.' : 'Free exploration. Every control works with sample data.'}</p>
@@ -363,12 +368,12 @@ export function WorkflowStage({ demo, name, start, next, onClose }: Props) {
               </>
             ) : (
               <>
-                <div className="min-w-0 flex-1 basis-full sm:basis-0" aria-live="polite">
-                  <p className="flex items-center gap-2 text-[13px] font-semibold text-[#0b7a75]">
+                <div className="min-w-0 flex-1 basis-full sm:basis-0 short:basis-0" aria-live="polite">
+                  <p className="flex items-center gap-2 text-[13px] font-semibold text-[#0b6560]">
                     <span className="rounded-md bg-[#fdeccf] px-1.5 py-0.5 text-[#7e4804]">{roleOf(step.role).name}</span>
                     Step {index + 1} of {steps.length}
                   </p>
-                  <p className="mt-0.5 text-[15px] leading-snug font-medium">{step.say}</p>
+                  <p className="mt-0.5 text-[15px] leading-snug font-medium max-[340px]:text-sm short:text-[13px]">{step.say}</p>
                   <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-black/8" aria-hidden="true">
                     <span className="block h-full rounded-full bg-gradient-to-r from-[#0b7a75] to-[#f2a541] transition-[width] duration-700" style={{ width: `${(index / steps.length) * 100}%` }} />
                   </span>
@@ -386,7 +391,7 @@ export function WorkflowStage({ demo, name, start, next, onClose }: Props) {
                   </>
                 ) : (
                   <>
-                    <label className="relative flex h-11 items-center gap-2 rounded-xl bg-[#f0f5f5] pl-3 text-sm font-semibold max-sm:flex-1">
+                    <label className="relative flex h-11 min-w-0 items-center gap-2 rounded-xl bg-[#f0f5f5] pl-3 text-sm font-semibold max-sm:flex-1 short:max-sm:flex-none">
                       <Users className="size-4 shrink-0" aria-hidden="true" />
                       <span className="sr-only">Role</span>
                       <select value={as} onChange={(event) => choose(event.target.value)} className="h-full min-w-0 flex-1 cursor-pointer rounded-xl bg-transparent pr-2">
@@ -395,7 +400,7 @@ export function WorkflowStage({ demo, name, start, next, onClose }: Props) {
                         <option value="watch">Automatic run</option>
                       </select>
                     </label>
-                    <button type="button" disabled={plays} onClick={() => void act(() => true)} className="flex h-11 items-center gap-2 rounded-xl bg-[#0b7a75] px-4 text-sm font-semibold text-white disabled:opacity-50">
+                    <button type="button" disabled={plays} onClick={() => void act(() => true)} className="flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#0b7a75] px-4 text-sm font-semibold whitespace-nowrap text-white disabled:opacity-50 max-[340px]:px-3">
                       <Play className="size-4 fill-current" aria-hidden="true" />
                       Next step
                     </button>
@@ -480,25 +485,25 @@ function Phone({ role, api, app, pick, bare }: FrameProps & { bare?: boolean }) 
             <span className="flex gap-1"><Signal className="size-3.5" /><Wifi className="size-3.5" /><BatteryFull className="size-4" /></span>
           </div>
         )}
-        <div className="flex shrink-0 items-center gap-2.5 px-4 pt-2 pb-3">
+        <div className={`flex shrink-0 items-center gap-2.5 px-4 pt-2 pb-3 ${bare ? 'short:hidden' : ''}`}>
           <Face name={role.who} size={36} />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] leading-tight font-semibold">{current.name}</p>
             <p className="truncate text-xs text-[#5d6b6a]">{role.who}, {role.name.toLowerCase()}</p>
           </div>
         </div>
-        <div data-scroll="" className="@container min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-1.5 pb-5 [scrollbar-width:thin]">
+        <div data-scroll="" className="@container min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-1.5 pb-5 [scrollbar-width:thin] short:pt-3">
           <div key={current.key} className={css.body}><current.Body {...api} /></div>
         </div>
-        <nav aria-label={`${role.name} app`} className="flex shrink-0 border-t border-black/8 bg-white px-1 pt-1 pb-1.5">
+        <nav aria-label={`${role.name} app`} className="flex shrink-0 border-t border-black/8 bg-white px-1 pt-1 pb-1.5 short:py-0">
           {role.apps.map((a) => {
             const Icon = a.icon
             const waiting = a.badge?.(api.s) ?? 0
             const on = a === current
             return (
-              <button key={a.key} type="button" aria-current={on ? 'page' : undefined} onClick={() => pick(a.key)} className={`relative flex h-13 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium ${on ? 'text-[#0b7a75]' : 'text-[#5d6b6a]'}`}>
+              <button key={a.key} type="button" aria-current={on ? 'page' : undefined} onClick={() => pick(a.key)} className={`relative flex h-13 min-w-0 flex-1 flex-col short:h-11 items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium ${on ? 'text-[#0b6560]' : 'text-[#5d6b6a]'}`}>
                 <Icon className="size-5" aria-hidden="true" />
-                <span className="max-w-full truncate px-0.5">{a.name}</span>
+                <span className="max-w-full truncate px-0.5 short:leading-none">{a.name}</span>
                 {waiting > 0 && <Badge n={waiting} />}
               </button>
             )
@@ -582,7 +587,7 @@ function Computer({ role, api, app, pick, mode, plain, commands, say }: FramePro
             }}
           >
             <label className="flex h-10 w-full max-w-md items-center gap-2 rounded-xl bg-white/92 px-3 text-sm shadow-lg">
-              <Command className="size-4 shrink-0 text-[#0b7a75]" aria-hidden="true" />
+              <Command className="size-4 shrink-0 text-[#0b6560]" aria-hidden="true" />
               <span className="sr-only">Tell the workspace what to do</span>
               <input ref={input} onFocus={() => setAsking(true)} onBlur={() => setTimeout(() => setAsking(false), 180)} placeholder={`${commands[0].say}`} maxLength={80} autoComplete="off" className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#5d6b6a]" />
             </label>
@@ -628,7 +633,7 @@ function Computer({ role, api, app, pick, mode, plain, commands, say }: FramePro
               const waiting = a.badge?.(api.s) ?? 0
               return (
                 <button key={a.key} type="button" onClick={() => pick(a.key)} className="relative flex h-14 min-w-18 flex-col items-center justify-center gap-1 rounded-xl px-2 text-[11px] font-medium text-[#1f3130] transition hover:-translate-y-1 hover:bg-white">
-                  <Icon className="size-5.5 text-[#0b7a75]" aria-hidden="true" />
+                  <Icon className="size-5.5 text-[#0b6560]" aria-hidden="true" />
                   {a.name}
                   {waiting > 0 && <Badge n={waiting} />}
                   {wins.some((w) => w.key === a.key) && <span className="absolute bottom-0.5 size-1 rounded-full bg-[#0b7a75]" />}
@@ -668,7 +673,7 @@ function Window({ win, title, icon: Icon, front, onFront, onMove, onMax, onClose
         onDoubleClick={onMax}
         className={`flex h-10 shrink-0 touch-none items-center gap-2 border-b border-black/8 pl-3.5 select-none ${front ? 'bg-white' : 'bg-[#e6eded]'} ${win.max ? '' : 'cursor-grab active:cursor-grabbing'}`}
       >
-        <Icon className="size-4 text-[#0b7a75]" aria-hidden="true" />
+        <Icon className="size-4 text-[#0b6560]" aria-hidden="true" />
         <h3 className="flex-1 text-sm font-semibold">{title}</h3>
         <button type="button" aria-label={win.max ? `Make ${title} smaller` : `Make ${title} larger`} onClick={onMax} className="flex size-10 items-center justify-center hover:bg-black/6">{win.max ? <Minus className="size-4" /> : <Square className="size-3.5" />}</button>
         <button type="button" aria-label={`Close ${title}`} onClick={onClose} className="flex size-10 items-center justify-center hover:bg-[#c9402e] hover:text-white"><X className="size-4" /></button>

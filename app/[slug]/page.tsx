@@ -29,7 +29,7 @@ type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
 export const generateStaticParams = () => workflowPages.map(({ slug }) => ({ slug }))
 
-const pageTitle = (name: string) => `${name}: the complete workflow`
+const pageTitle = (name: string) => `${name}: how it works`
 const words = ['', 'One', 'Two', 'Three', 'Four', 'Five']
 const links: [string, string][] = [['play', 'Workflow'], ['how', 'How it works'], ['film', 'Film'], ['why', 'Why Carezens'], ['compare', 'Compare'], ['place', 'Places'], ['questions', 'Questions']]
 const stops = [
@@ -76,7 +76,7 @@ export default async function TryPage({ params }: Props) {
 
       <section className={`${css.silk} overflow-hidden pb-16 md:pb-24`} aria-labelledby="try-title">
         <Silk />
-        <div className="grid items-center gap-8 lg:min-h-[min(56rem,100svh)] lg:grid-cols-[minmax(0,38rem)_1fr] lg:gap-10 lg:pl-[max(2.5rem,calc((100%-82rem)/2))]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:min-h-[min(56rem,100svh)] lg:grid-cols-[minmax(0,38rem)_1fr] lg:gap-10 lg:pl-[max(2.5rem,calc((100%-82rem)/2))]">
           <div className="z-10 flex flex-col items-start gap-5 px-5 pt-28 md:px-10 md:pt-36 lg:px-0 lg:py-32">
             <p className="flex items-center gap-2 rounded-full bg-white/10 py-1.5 pr-4 pl-3 text-[15px] font-medium text-[#d6ece9]"><ServiceIcon slug={slug} className="size-4.5 text-[#f2a541]" />Launching soon. Sample data, no sign-up</p>
             <h1 id="try-title" className="text-[clamp(2.6rem,min(5.2vw,10vh),5.1rem)] leading-[1.02]">{page.headline.replace(page.accent, '')}<em>{page.accent}</em></h1>
@@ -110,7 +110,7 @@ export default async function TryPage({ params }: Props) {
         <ul className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
           {page.moments.map((m, i) => (
             <li key={m.title} data-reveal="" className="border-t-2 border-[#0b2b28] pt-5">
-              <span className={`${css.display} text-lg font-semibold text-[#0b7a75]`} aria-hidden="true">0{i + 1}</span>
+              <span className={`${css.display} text-lg font-semibold text-[#0b6560]`} aria-hidden="true">0{i + 1}</span>
               <h3 className="mt-2 text-2xl font-semibold text-balance">{m.title}</h3>
               <p className="mt-2 text-lg leading-relaxed text-[#46615d]">{m.text}</p>
             </li>
@@ -146,7 +146,7 @@ export default async function TryPage({ params }: Props) {
             <div key={topic} role="row" className="grid border-t border-[#0b2b28]/10 max-md:first:border-0 md:grid-cols-[.8fr_1fr_1.2fr]">
               <p role="rowheader" className={`${css.display} px-5 pt-6 text-xl font-semibold md:px-8 md:py-8`}>{topic}</p>
               <p role="cell" className="px-5 py-3 text-lg leading-relaxed text-[#46615d] md:px-8 md:py-8"><span className="font-semibold md:sr-only">Usual way: </span>{usual}</p>
-              <p role="cell" className="flex gap-3 bg-[#e3f3ef] px-5 py-5 text-lg leading-snug font-semibold md:px-8 md:py-8"><Check className="mt-0.5 size-5 shrink-0 text-[#0b7a75]" strokeWidth={3} aria-hidden="true" /><span><span className="sr-only">With Carezens: </span>{here}</span></p>
+              <p role="cell" className="flex gap-3 bg-[#e3f3ef] px-5 py-5 text-lg leading-snug font-semibold md:px-8 md:py-8"><Check className="mt-0.5 size-5 shrink-0 text-[#0b6560]" strokeWidth={3} aria-hidden="true" /><span><span className="sr-only">With Carezens: </span>{here}</span></p>
             </div>
           ))}
         </div>
@@ -168,9 +168,9 @@ export default async function TryPage({ params }: Props) {
                   {picture.phone ? <PhoneFrame src={picture.src} sizes="224px" className="absolute top-10 left-1/2 w-56 -translate-x-1/2" /> : <LaptopFrame src={picture.src} sizes="700px" className="absolute top-12 left-6 w-[40rem]" />}
                 </div>
                 <div className="flex flex-1 flex-col items-start p-6 md:p-8">
-                  <p className="font-semibold text-[#0b7a75]">{person.name}</p>
+                  <p className="font-semibold text-[#0b6560]">{person.name}</p>
                   <h3 className="mt-1 text-2xl leading-tight font-semibold text-balance md:text-3xl">{person.title}</h3>
-                  <ul className="mt-4 mb-7 flex flex-col gap-2.5 text-lg">{person.points.map((point) => <li key={point} className="flex gap-3 leading-snug"><Check className="mt-1 size-4.5 shrink-0 text-[#0b7a75]" strokeWidth={3} aria-hidden="true" />{point}</li>)}</ul>
+                  <ul className="mt-4 mb-7 flex flex-col gap-2.5 text-lg">{person.points.map((point) => <li key={point} className="flex gap-3 leading-snug"><Check className="mt-1 size-4.5 shrink-0 text-[#0b6560]" strokeWidth={3} aria-hidden="true" />{point}</li>)}</ul>
                   <LaunchLink slug={slug} as={person.key} className="mt-auto flex h-13 items-center rounded-full bg-[#0b2b28] px-7 font-semibold text-white transition hover:-translate-y-0.5">Open the {person.name.toLowerCase()} view</LaunchLink>
                 </div>
               </li>

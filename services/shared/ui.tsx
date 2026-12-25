@@ -90,7 +90,7 @@ export function Face({ name, size = 40, ring }: { name: string; size?: number; r
 }
 
 export function Tile({ icon: Icon, tone = 'teal' }: { icon: LucideIcon; tone?: 'teal' | 'amber' | 'red' | 'grey' }) {
-  const look = { teal: 'bg-[#e0f1ef] text-[#0b7a75]', amber: 'bg-[#fdf0db] text-[#96580a]', red: 'bg-[#fde9e7] text-[#b3301f]', grey: 'bg-[#eef1f1] text-[#4d5a59]' }[tone]
+  const look = { teal: 'bg-[#e0f1ef] text-[#0b6560]', amber: 'bg-[#fdf0db] text-[#96580a]', red: 'bg-[#fde9e7] text-[#b3301f]', grey: 'bg-[#eef1f1] text-[#4d5a59]' }[tone]
   return (
     <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${look}`}>
       <Icon className="size-5" aria-hidden="true" />
@@ -168,7 +168,7 @@ export function Code({ value, label }: { value: string; label: string }) {
 export const Empty = ({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) => (
   <div className="flex flex-col items-center gap-3 px-6 py-12 text-center text-sm text-[#5d6b6a]">
     <span className="flex size-14 items-center justify-center rounded-2xl bg-white ring-1 ring-black/5">
-      <Icon className="size-6 text-[#0b7a75]" aria-hidden="true" />
+      <Icon className="size-6 text-[#0b6560]" aria-hidden="true" />
     </span>
     <p className="max-w-60 leading-relaxed">{children}</p>
   </div>

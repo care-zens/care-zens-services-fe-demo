@@ -67,7 +67,7 @@ function Follow({ s, set, send }: P) {
     <Split>
       <TownMap at={s.road} vehicle="ambulance" from="Home" to="Hospital" tall />
       <div className="flex flex-col gap-3">
-        <Card><Row left={<Tile icon={Ambulance} tone="amber" />} title={s.arrived ? 'Safely at Riverside Hospital' : s.onboard ? `${eta(s)} minutes to the hospital` : s.started ? 'Coming to your door' : 'Unit 1 is getting ready'} sub="Suresh Pal is driving" right={<span className="flex size-10 items-center justify-center rounded-full bg-[#e0f1ef] text-[#0b7a75]"><Phone className="size-4.5" aria-hidden="true" /></span>} /></Card>
+        <Card><Row left={<Tile icon={Ambulance} tone="amber" />} title={s.arrived ? 'Safely at Riverside Hospital' : s.onboard ? `${eta(s)} minutes to the hospital` : s.started ? 'Coming to your door' : 'Unit 1 is getting ready'} sub="Suresh Pal is driving" right={<span className="flex size-10 items-center justify-center rounded-full bg-[#e0f1ef] text-[#0b6560]"><Phone className="size-4.5" aria-hidden="true" /></span>} /></Card>
         {s.alerted && <Card glow><Row left={<Tile icon={Hospital} />} title="The hospital is ready" sub="Bed 12 is kept. A nurse waits at the entrance." /></Card>}
         {s.alerted && (
           <Card why={2} glow={s.papers} className="flex flex-col gap-3">
